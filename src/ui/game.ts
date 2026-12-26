@@ -5,7 +5,7 @@ import { advance } from '../core/clock.ts';
 import { dispatch } from '../core/engine.ts';
 import { newGame } from '../core/reset.ts';
 import { runOffline, type OfflineReport } from '../save/offline.ts';
-import { clearSaves, exportText, importText, loadFrom, saveTo } from '../save/save.ts';
+import { clearSaves, exportText, importText, loadFrom, saveTo, type Store } from '../save/save.ts';
 
 const AUTOSAVE_MS = 15_000;
 const AUTOPLAY_BUDGET_MS = 30;
@@ -29,15 +29,31 @@ export interface Game {
 
 const seed = () => crypto.getRandomValues(new Uint32Array(1))[0]!;
 
+/** Browsers that block third-party storage throw on touching `localStorage` inside an iframe. */
+function openStore(): { store: Store; persistent: boolean } {
+  try {
+    const store = window.localStorage;
+    store.getItem('probe');
+    return { store, persistent: true };
+  } catch {
+    const kept = new Map<string, string>();
+    return {
+      persistent: false,
+      store: { getItem: (k) => kept.get(k) ?? null, setItem: (k, v) => void kept.set(k, v), removeItem: (k) => void kept.delete(k) },
+    };
+  }
+}
+
 export function createGame(): Game {
-  const store = window.localStorage;
+  const { store, persistent } = openStore();
   const loaded = loadFrom(store);
   let carry = 0, last = performance.now(), savedAt = last, run = -1;
   const game: Game = {
     state: loaded.file?.state ?? newGame(seed()),
     speed: 1,
     autoplay: null,
-    notice: loaded.recovered ? 'The last save could not be read. A backup was restored.'
+    notice: !persistent ? 'This browser blocks storage for embedded games, so progress will not be kept. Export your save from the menu, or open the game in its own tab.'
+      : loaded.recovered ? 'The last save could not be read. A backup was restored.'
       : loaded.failed ? 'No save could be read. A new game was started.' : null,
     onReport: () => {},
     dispatch: (a) => dispatch(game.state, a),
