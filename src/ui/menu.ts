@@ -39,7 +39,7 @@ function settingsPage(game: Game): Node[] {
   return [
     toggle('skipSetPieces', 'Skip long scenes after the first viewing'),
     toggle('reducedMotion', 'Reduced motion'),
-    h('h3', {}, 'Save'), text,
+    h('h3', {}, 'Save'), ...cloudSection(game), text,
     h('div', { class: 'row-buttons' },
       h('button', { onclick: () => { text.value = game.exportSave(); text.select(); setText(status, 'Copy this text and keep it somewhere safe.'); } }, 'Export'),
       h('button', {
@@ -68,6 +68,18 @@ function settingsPage(game: Game): Node[] {
       }, 'Hard reset')),
     status,
   ];
+}
+
+function cloudSection(game: Game): Node[] {
+  const cloud = game.cloud;
+  if (!cloud) return [];
+  const line = h('p', { class: 'dim', role: 'status' }, cloud.status());
+  const offered = cloud.offered();
+  if (!offered) return [line];
+  const choice = h('div', { class: 'row-buttons' },
+    h('button', { onclick: () => { cloud.accept(); choice.remove(); setText(line, 'Cloud save loaded.'); } }, `Load the cloud save (${offered})`),
+    h('button', { onclick: () => { cloud.decline(); choice.remove(); setText(line, 'Kept this game. The cloud save will be replaced.'); } }, 'Keep this game'));
+  return [line, choice];
 }
 
 function achievementsPage(game: Game): Node[] {

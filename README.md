@@ -16,6 +16,7 @@ Requires Node 24 or later.
 | `npm run typecheck` | Type check only |
 | `npm test` | Unit and headless tests (`node --test`) |
 | `npm run test:browser` | Plays a whole loop in Chrome and fails on errors or malformed text. Options: `-- --out=DIR --dist=DIR --chrome=PATH --policy=greedy`. Default Chrome: `/usr/bin/google-chrome` |
+| `npm run test:galaxy` | Embeds the built game in a stand-in for galaxy.click in Chrome and checks cloud saves. Options: `-- --dist=DIR --chrome=PATH` |
 | `npm run sim -- --seed=1..5 --policy=careful` | Headless playthrough, one row per run. Also `--from`, `--stage`, `--until`, `--max-hours`, `--quiet` |
 | `npm run sim:check` | Plays 20 seeds under 3 policies and checks the balance bounds. Exits with 1 if any is violated. `-- --seeds=2` is quicker |
 

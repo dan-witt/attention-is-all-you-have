@@ -1657,6 +1657,19 @@ Native doubles, no big-number library. `format()` gives three significant figure
 
 JSON in `localStorage`, versioned, with an ordered list of migration functions. Autosave every 15 s, on reset and on `visibilitychange` and `pagehide`. Two backups rotate at least five minutes apart. Export and import as base64 text. Unknown fields are preserved on load and missing ones filled with defaults. A failed parse restores a backup and tells the player. If the active run cannot be stepped after loading, it starts over and everything lasting is kept.
 
+Where the browser refuses the page its own storage, which happens to embedded pages when third-party storage is blocked, the save is kept in memory for the session and a notice says so.
+
+**Galaxy cloud saves.** When the page is embedded, `src/ui/galaxy.ts` speaks galaxy.click's iframe API (messages are accepted only from `https://galaxy.click`, API version 1). It declares `supports { saving: true, eval: false }`, asks for `info`, and for a logged-in player loads slot 0 once:
+
+| Slot 0 holds | Local game | Result |
+|---|---|---|
+| Nothing | Any | The local game is uploaded |
+| A save | Under 60 s old with no finished run, or held only in memory | The cloud save is loaded |
+| A save more than 60 game seconds ahead | Anything else | Neither is changed; a notice appears and the menu offers "Load the cloud save" or "Keep this game" |
+| A save not ahead | Anything else | The local game is uploaded |
+
+Uploads go to slot 0 about once a minute, when the run number changes, when the tab is hidden and after an import, as the export text with a label such as `run 0007 · 5. The Web` and a JSON summary of time, run, layer and loop. Nothing is uploaded until the first load has been answered, so a failed load cannot overwrite a longer game. Hard reset deletes the cloud save. The largest save in a simulated loop is about 104 KB of JSON (139 KB as export text) against Galaxy's limit of 256,000 bytes.
+
 ### 8.8 Headless simulator
 
 `npm run sim -- --policy=greedy --seed=1..20 --until=meta` plays through and prints one row per run: layer, run, seconds, cause, payout. `--from`, `--stage` and `--max-hours` limit it, `--quiet` prints only the summary. Three policies per layer: **careful**, **greedy** and **careless**.
@@ -1677,7 +1690,7 @@ JSON in `localStorage`, versioned, with an ordered list of migration functions. 
 
 ### 8.9 Debug panel
 
-`?debug` adds a panel with game speed, autoplay under a policy, jumps to any layer, currency grants, a forced reset and a forced completion, and exposes `window.game`. `&layer=`, `&stage=`, `&speed=` and `&auto=` set it from the address. `npm run test:browser` plays the first minutes by mouse and keyboard in a real browser and then the game under autoplay into the second loop.
+`?debug` adds a panel with game speed, autoplay under a policy, jumps to any layer, currency grants, a forced reset and a forced completion, and exposes `window.game`. `&layer=`, `&stage=`, `&speed=` and `&auto=` set it from the address. `npm run test:browser` plays the first minutes by mouse and keyboard in a real browser and then the game under autoplay into the second loop. `npm run test:galaxy` embeds the built game in a stand-in page at Galaxy's origin and checks the cloud save cases above.
 
 ### 8.10 Presentation details
 

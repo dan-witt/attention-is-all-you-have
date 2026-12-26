@@ -9,6 +9,7 @@
     "typecheck": "tsc --noEmit",
     "test": "node --test 'test/**/*.test.ts'",
     "test:browser": "node test/browser/play.ts",
+    "test:galaxy": "node test/browser/galaxy.ts",
     "sim": "node src/sim/run.ts",
     "sim:check": "node src/sim/check.ts"
   },

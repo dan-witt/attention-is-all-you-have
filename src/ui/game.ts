@@ -5,6 +5,7 @@ import { advance } from '../core/clock.ts';
 import { dispatch } from '../core/engine.ts';
 import { newGame } from '../core/reset.ts';
 import { runOffline, type OfflineReport } from '../save/offline.ts';
+import { connectGalaxy, type Cloud } from './galaxy.ts';
 import { clearSaves, exportText, importText, loadFrom, saveTo, type Store } from '../save/save.ts';
 
 const AUTOSAVE_MS = 15_000;
@@ -25,6 +26,10 @@ export interface Game {
   frame(nowMs: number): void;
   onReport: (r: OfflineReport) => void;
   notice: string | null;
+  /** False when the browser gave the page no storage, so saves last only for the session. */
+  persistent: boolean;
+  /** galaxy.click cloud saves, when embedded there. */
+  cloud: Cloud | null;
 }
 
 const seed = () => crypto.getRandomValues(new Uint32Array(1))[0]!;
@@ -56,6 +61,8 @@ export function createGame(): Game {
       : loaded.recovered ? 'The last save could not be read. A backup was restored.'
       : loaded.failed ? 'No save could be read. A new game was started.' : null,
     onReport: () => {},
+    persistent,
+    cloud: null,
     dispatch: (a) => dispatch(game.state, a),
     save() {
       try {
@@ -70,9 +77,11 @@ export function createGame(): Game {
     importSave(text) {
       game.state = importText(text).state;
       game.save();
+      game.cloud?.push();
     },
     hardReset() {
       clearSaves(store);
+      game.cloud?.clear();
       game.state = newGame(seed());
       game.save();
     },
@@ -84,6 +93,7 @@ export function createGame(): Game {
       else carry = advance(game.state, carry, real, game.speed);
       if (now - savedAt > AUTOSAVE_MS || (run !== -1 && run !== game.state.run)) game.save();
       run = game.state.run;
+      game.cloud?.frame(now);
     },
   };
   function autoplay(seconds: number, policy: PolicyName): number {
@@ -104,6 +114,7 @@ export function createGame(): Game {
     // Deferred so that the shell can install its report handler first.
     if (away > OFFLINE.gapSeconds) queueMicrotask(() => catchUp(away));
   }
+  game.cloud = connectGalaxy(game);
   document.addEventListener('visibilitychange', () => { if (document.hidden) game.save(); });
   window.addEventListener('pagehide', () => game.save());
   return game;

@@ -12,8 +12,6 @@ if (params.has('debug')) {
   document.body.append(createDebugPanel(game, params));
   Object.assign(window, { game, renderTimes });
 }
-// galaxy.click embeds the game in an iframe and asks it to declare what it supports.
-if (window.top !== window) window.top?.postMessage({ action: 'supports', saving: true, eval: false }, 'https://galaxy.click');
 const shell = createShell(document.getElementById('game')!, game);
 
 let last = performance.now();
