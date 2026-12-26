@@ -106,7 +106,7 @@ export interface StudioSlice extends BaseSlice {
   montage: number;
   closing: number;
   lastReview: { n: number; text: string; release: number };
-  prefs: { minQ: number; reserve: number; buy: boolean; ship: boolean; scope: boolean };
+  prefs: { minQ: number; reserve: number; buy: boolean; ship: boolean; scope: boolean; rack: boolean };
   /** Which kind of studio this run is, '' for none, and the choice while it is open. */
   pitch: string;
   offer: string[] | null;
@@ -404,3 +404,5 @@ export function formatChoices(s: StudioSlice, ctx: Ctx, r = rates(s, ctx)): numb
   const k = Math.max(1, bestFormat(s, ctx, r));
   return [k - 1, k, k + 1];
 }
+
+export const DEFAULT_PREFS: StudioSlice['prefs'] = { minQ: 0.7, reserve: 0.25, buy: true, ship: true, scope: true, rack: true };

@@ -396,26 +396,28 @@ function createPrefs(api: UiApi) {
       oninput: () => api.dispatch('pref', { key, value: Number(input.value) }) });
     return { key, value, input, el: h('label', { class: 'st-pref', tip }, h('span', { class: 'row' }, h('span', { class: 'dim' }, label), value), input) };
   };
-  const toggle = (key: 'ship' | 'buy' | 'scope', label: string) => {
+  const toggle = (key: 'ship' | 'buy' | 'scope' | 'rack', label: string) => {
     const input = h('input', { type: 'checkbox', onchange: () => api.dispatch('pref', { key, value: input.checked }) });
     return { key, input, el: h('label', { class: 'st-check' }, input, ' ', label) };
   };
-  const scope = toggle('scope', 'Autoscope'), ship = toggle('ship', 'Ship It'), buy = toggle('buy', 'Purchasing');
+  const scope = toggle('scope', 'Autoscope'), ship = toggle('ship', 'Ship It'), buy = toggle('buy', 'Purchasing'), rack = toggle('rack', 'Rack Memory');
   const minQ = slider('minQ', 'Ship at quality', `Waits for this quality, but never more than ${C.shipPatience} s.`);
   const reserve = slider('reserve', 'Keep in reserve', 'Share of cash that automatic buyers leave alone.');
   const saving = h('p', { class: 'dim' }, 'Purchasing is saving up.');
-  const el = h('div', { class: 'st-prefs' }, h('div', { class: 'st-checks' }, scope.el, ship.el, buy.el), minQ.el, reserve.el, saving);
+  const el = h('div', { class: 'st-prefs' }, h('div', { class: 'st-checks' }, scope.el, ship.el, buy.el, rack.el), minQ.el, reserve.el, saving);
   return {
     el,
     update(s: StudioSlice, ctx: Ctx): void {
-      const has = { scope: ctx.owned('studio.scope') > 0, ship: ctx.owned('studio.ship') > 0, buy: ctx.owned('studio.purchasing') > 0 };
-      show(el, has.scope || has.ship || has.buy);
-      for (const t of [scope, ship, buy]) {
+      const has = { scope: ctx.owned('studio.scope') > 0, ship: ctx.owned('studio.ship') > 0, buy: ctx.owned('studio.purchasing') > 0,
+        rack: s.stage === 3 && ctx.owned('studio.rack') > 0 };
+      show(el, has.scope || has.ship || has.buy || has.rack);
+      for (const t of [scope, ship, buy, rack]) {
         show(t.el, has[t.key]);
-        if (t.input.checked !== s.prefs[t.key]) t.input.checked = s.prefs[t.key];
+        const on = s.prefs[t.key] !== false;
+        if (t.input.checked !== on) t.input.checked = on;
       }
       show(minQ.el, has.ship && s.prefs.ship);
-      show(reserve.el, (has.buy && s.prefs.buy) || (s.stage === 3 && ctx.owned('studio.rack') > 0));
+      show(reserve.el, (has.buy && s.prefs.buy) || (has.rack && s.prefs.rack !== false));
       show(saving, has.buy && s.prefs.buy && isSaving(s));
       for (const x of [minQ, reserve]) {
         setText(x.value, percent(s.prefs[x.key]));

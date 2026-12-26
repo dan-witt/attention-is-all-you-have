@@ -2,7 +2,7 @@ import type { Bary, Ctx } from '../../core/types.ts';
 import { STUDIO as C } from '../../config/studio.ts';
 import { bary, clamp } from '../../core/math.ts';
 import { eventActions } from './events.ts';
-import { FAN, MODES, formatChoices, refundOf, resplit, slotCount, type Mode, type StudioSlice } from './model.ts';
+import { DEFAULT_PREFS, FAN, MODES, formatChoices, refundOf, resplit, slotCount, type Mode, type StudioSlice } from './model.ts';
 import { advertOut, choosePitch, creep, enterStage, nameGame, place, ship, startProject, typeWork } from './sim.ts';
 
 const isBary = (w: unknown): w is Bary => Array.isArray(w) && w.length === 3 && w.every((x) => Number.isFinite(x));
@@ -75,7 +75,7 @@ export const actions: Record<string, (s: StudioSlice, arg: any, ctx: Ctx) => voi
     if (s.tripped > C.breaker.hold && ctx.holdPips(C.breaker.hold, 'at the breaker')) s.tripped = C.breaker.hold;
   },
   pref(s, a: { key: keyof StudioSlice['prefs']; value: number | boolean }) {
-    if (!a || !(a.key in s.prefs) || typeof a.value !== typeof s.prefs[a.key]) return;
+    if (!a || !(a.key in DEFAULT_PREFS) || typeof a.value !== typeof DEFAULT_PREFS[a.key]) return;
     if (typeof a.value === 'number' && !(a.value >= 0 && a.value <= 1)) return;
     (s.prefs as Record<string, number | boolean>)[a.key] = a.value;
   },

@@ -343,3 +343,22 @@ for (const policy of ['careful', 'greedy', 'careless'] as PolicyName[]) {
     assert.ok(getModule('studio').legacyLine(null, getCtx(state)).includes(state.legacy.firstGameName));
   });
 }
+
+test('Rack Memory rebuilds a mixed blueprint in one type under One Rig, and can be switched off', () => {
+  const g = at(3);
+  const s = slice(g);
+  g.prestige.owned['studio.rack'] = 1;
+  g.challenge = { id: 'studio.onerig', broken: false };
+  s.rack = s.rack.map(() => null);
+  s.plan = s.plan.map((_, i) => (i < 4 ? { kind: i % 2, mode: 'work' as const } : null));
+  s.cash = 1e6;
+  act(g, 'pref', { key: 'rack', value: false });
+  run(g, 5);
+  assert.equal(s.rack.filter(Boolean).length, 0);
+  act(g, 'pref', { key: 'rack', value: true });
+  run(g, 10);
+  const kinds = new Set(s.rack.filter((r): r is Rig => !!r && r.kind !== FAN).map((r) => r.kind));
+  assert.equal(s.rack.filter(Boolean).length, 4);
+  assert.equal(kinds.size, 1);
+  assert.equal(g.challenge?.broken, false);
+});

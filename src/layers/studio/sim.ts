@@ -3,7 +3,7 @@ import { STUDIO as C } from '../../config/studio.ts';
 import { approach, clamp, decayShare, mixBary } from '../../core/math.ts';
 import { rollEvent } from './events.ts';
 import {
-  CLOUD, CONTENT, FAN, LOCAL, SPARK, YOU, assess, bestFormat, breakerRating, buildRate, cardLeft, floodX, heatMap, heatOptions,
+  CLOUD, CONTENT, DEFAULT_PREFS, FAN, LOCAL, SPARK, YOU, assess, bestFormat, breakerRating, buildRate, cardLeft, floodX, heatMap, heatOptions,
   launchValue, overheadOf, pitched, polishRate, rates, repTarget, resplit, rigPrice, refundOf, scopeOf, seatCount, slotCount, sparkFactor,
   tailTau, tailsLeft, tasteOf, trueQuality, type Card, type Plan, type Rates, type StudioSlice,
 } from './model.ts';
@@ -28,7 +28,7 @@ export function init(ctx: Ctx, prev: StudioSlice | null): StudioSlice {
     overclock: 0, overclockIn: C.overclock.every, tripped: 0, rigIdle: 0, outage: 0,
     nextEvent: C.events.first, tide: 0, montage: 0, closing: 0,
     lastReview: prev?.lastReview ?? { n: 0, text: '', release: 0 },
-    prefs: prev?.prefs ?? { minQ: 0.7, reserve: 0.25, buy: true, ship: true, scope: true },
+    prefs: { ...DEFAULT_PREFS, ...prev?.prefs },
     made: [0, 0, 0], linted: false, usedSeats: false,
     pitch: '', offer: null, offerLeft: 0, festival: 0, remastered: false, lately: prev?.lately ?? [], brokeAt: -BROKE_SILENCE, heard: prev?.heard ?? [],
   };
@@ -381,7 +381,10 @@ export function buildStep(s: StudioSlice, ctx: Ctx, plan: readonly (Plan | null)
   const spare = breakerRating(ctx) - rackPower(s);
   const price = C.rigs.map((_, k) => rigPrice(s, ctx, k));
   const fan = rigPrice(s, ctx, FAN);
-  const oneKind = ctx.challenge('studio.onerig');
+  // Under One Rig a mixed blueprint is rebuilt in a single type: the one already racked, else the blueprint's first.
+  const only = ctx.challenge('studio.onerig')
+    ? (s.rack.find((r) => r && r.kind !== FAN) ?? plan.find((w) => w && w.kind !== FAN))?.kind
+    : undefined;
   plan.forEach((want, i) => {
     if (!want) return;
     const have = s.rack[i];
@@ -390,7 +393,7 @@ export function buildStep(s: StudioSlice, ctx: Ctx, plan: readonly (Plan | null)
       return;
     }
     if (have?.kind === FAN) return;
-    for (let k = oneKind ? want.kind : 0; k <= want.kind; k++) {
+    for (let k = only ?? 0; k <= (only ?? want.kind); k++) {
       const rig = C.rigs[k]!, old = have ? C.rigs[have.kind]! : null;
       if (old && k <= have!.kind) continue;
       const cost = price[k]! - (have ? refundOf(s, ctx, i) : 0);
@@ -507,7 +510,7 @@ function automate(s: StudioSlice, r: Rates, dt: number, ctx: Ctx): void {
     const id = cheapestUpgrade(s, ctx, spendable(s, s.prefs.reserve));
     if (id) ctx.buy(id);
   }
-  if (ctx.owned('studio.rack') && s.stage === 3) {
+  if (ctx.owned('studio.rack') && s.prefs.rack !== false && s.stage === 3) {
     for (let i = 0; i < Math.max(1, Math.min(4, dt)); i++) if (!buildStep(s, ctx, s.plan, spendable(s, s.prefs.reserve))) break;
   }
 }

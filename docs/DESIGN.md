@@ -479,7 +479,7 @@ Lessons (L3) = 2 + floor( sqrt(runRevenue / 2,000) )
 | Better Airflow | 10 * 2^n, max 3 | +6 cooling everywhere |
 | Bulk Contacts | 12 * 2^n, max 3 | Rig prices x0.85 (fans excluded) |
 
-Rack Memory is what stops layer 3 repeating itself: the player solves the garage once, then improves the solution. It keeps the same reserve and savings rule as Purchasing.
+Rack Memory is what stops layer 3 repeating itself: the player solves the garage once, then improves the solution. It keeps the same reserve and savings rule as Purchasing. It has its own checkbox beside Purchasing's. Under the One Rig challenge it builds every rig slot of the blueprint in a single type: the type already in the rack, or else the first rig type in the blueprint.
 
 ### Events
 
