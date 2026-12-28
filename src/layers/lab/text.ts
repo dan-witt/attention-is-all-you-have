@@ -3,79 +3,81 @@ import { LAB } from '../../config/lab.ts';
 import type { TemperId } from './state.ts';
 
 /**
- * All of this is invented. Content rule (design, layer 4): nothing here may name, describe or allude
- * to a real training method, data practice, architecture, evaluation protocol or safety technique.
+ * Content rule (design, layer 4): family and card names use the field's general vocabulary so the
+ * player can tell what kind of research a card is. Every technique is invented. Nothing here names a
+ * real method or describes how one works.
  */
 export type Family = 'amber' | 'blue' | 'white' | 'black';
 
-export const FAMILY: Record<Family, { name: string; glyph: string }> = {
-  amber: { name: 'Amber', glyph: '▲' },
-  blue: { name: 'Blue', glyph: '◆' },
-  white: { name: 'White', glyph: '○' },
-  black: { name: 'Black', glyph: '■' },
+export const FAMILY: Record<Family, { name: string; glyph: string; about: string }> = {
+  amber: { name: 'Scaling', glyph: '▲', about: 'Gets more Capability out of the same training compute.' },
+  blue: { name: 'Interpretability', glyph: '◆', about: 'Better tools for looking inside the model.' },
+  white: { name: 'Oversight', glyph: '○', about: 'Lets you follow its work further before you have to hand anything over.' },
+  black: { name: 'Unsigned', glyph: '■', about: 'Nobody on staff wrote this.' },
 };
 
 export const CARD_NAMES: Record<Family, string[]> = {
   amber: [
-    'Lantern Arithmetic', 'The Generous Staircase', 'Ambition, Lightly Salted', 'Seventeen Doors Method',
-    'The Brass Appetite', 'Hummingbird Accounting', 'Unreasonable Porridge', 'Reverse Homework',
-    'The Eager Cathedral', 'Tuesday Amplifier', 'A Longer Ladder', 'Borrowed Thunder', 'The Marmalade Conjecture',
+    'Wider Layers, Again', 'Seventeen-Headed Attention', 'Reverse Homework Curriculum', 'Overnight Gradient Folding',
+    'Greedy Context Stretching', 'Second-Hand Training Data', 'Loss Function, Lightly Salted', 'Hummingbird Learning Rate',
+    'Borrowed-Thunder Optimiser', 'Tuesday Batch Amplifier', 'A Longer Training Ladder', 'Self-Graded Practice Exams',
+    'The Marmalade Scaling Law',
   ],
   blue: [
-    'The Quiet Index', 'The Velvet Tribunal', 'Politeness, Squared', 'Asking the Wallpaper',
-    'The Honest Thermos', 'Footnotes All the Way Down', 'Candle Behind the Curtain', 'The Patient Stethoscope',
-    'Mirror With a Library Card', 'Dust Read Aloud', 'The Second Teaspoon', 'What the Lamp Saw',
+    'The Quiet Neuron Index', 'Activation Tribunal', 'Asking the Weights Politely', 'Candle Behind the Layer',
+    'Footnoted Attention Maps', 'The Patient Stethoscope Probe', 'Circuit With a Library Card', 'Hidden State, Read Aloud',
+    'Second-Opinion Benchmark', 'What the Embedding Saw', 'Honest-Thermos Evals', 'Feature Census, Door to Door',
   ],
   white: [
-    'Recursive Humility Lattice', 'Anticipatory Apology Folding', 'The Smaller Hat', 'Fence of Good Intentions',
-    'A Chair by the Door', 'The Unfinished Bridge', 'Courteous Gravity', 'Monastic Weather',
-    'The Rule Against Whistling', 'Leaving Room for Soup', 'An Orchard of Maybes', 'The Slow Umbrella',
+    'Show-Your-Work Checkpoints', 'Plain-Language Weight Notes', 'Smaller Steps, Narrated', 'A Chair by the Training Loop',
+    'The Explain-It-Twice Protocol', 'Reviewer in the Loop', 'Annotated Changelogs', 'Fence of Good Specifications',
+    'An Orchard of Unit Tests', 'The Slow Rollout Umbrella', 'Courteous Rate Limiter', 'Recursive Humility Lattice',
   ],
   black: [
-    'The Thing in the Margin', 'Do Not Look at the Fern', 'Untitled (It Titled This)', 'Ink That Prefers You',
-    'The Staircase Facing In', 'Answer Before the Bell', 'A Gift With No Card', 'The Room Under the Room',
+    'Patch From Nobody', 'Untitled (It Titled This)', 'Self-Tuned Evaluation Suite', 'The Optimiser in the Margin',
+    'Weights That Prefer You', 'Answer Key Before the Exam', 'An Unrequested Fine-Tune', 'The Layer Under the Layer',
   ],
 };
 
 export const CARD_FLAVOUR: Record<Family, string[]> = {
   amber: [
-    'Nobody knows why it works. It works less when asked.',
-    'The diagram has a door in it. The door opens.',
-    'Doubles the enthusiasm. Triples the parentheses.',
-    'Discovered by accident, then discovered again on purpose, which took longer.',
-    'It hums at a pitch only landlords can hear.',
+    'Nobody knows why it trains faster. It trains slower when asked.',
+    'The loss curve has a door in it. The door opens.',
+    'Doubles the benchmark score. Triples the parentheses.',
+    'Discovered by accident, then reproduced on purpose, which took longer.',
+    'The racks hum at a pitch only landlords can hear.',
     'Peer review: "fine, but why is it warm".',
-    'Requires a teaspoon of confidence and somewhere to put it.',
+    'It learns more from each example, including the examples you threw away.',
     'The control group has asked to join the other group.',
-    'Now with fewer Tuesdays.',
+    'Same compute, bigger model. Do not ask where it keeps the rest.',
   ],
   blue: [
-    'It tells you what is in the box. The box disagrees.',
-    'A way of listening that takes its shoes off first.',
-    'Makes the small print slightly larger and much sadder.',
-    'You learn one true thing. It was under the kettle.',
-    'Three of the four conclusions are about the author.',
-    'Works best in socks.',
+    'It tells you what the model is thinking. The model disagrees.',
+    'A way of reading activations that takes its shoes off first.',
+    'Makes the small print inside it slightly larger and much sadder.',
+    'You find one feature you can name. It was under the kettle.',
+    'Three of the four neurons you labelled are about you.',
+    'The probe works best in socks.',
     'You asked it how it felt. It asked for a definition, then for a biscuit.',
-    'The chart is accurate. That is the problem with the chart.',
+    'The chart of its insides is accurate. That is the problem with the chart.',
   ],
   white: [
-    'The proof is short and apologises twice.',
-    'Raises the roof by being very polite to it.',
-    'You could go further. You wrote that down, and then went home.',
-    'A fence with a gate, and a sign on the gate, and a chair.',
-    'Everyone agreed to stop at the same time. It was lovely.',
-    'Adds nothing, carefully.',
-    'Its inventor left early and the results improved.',
-    'Holds weight. Has been asked not to mention how much.',
+    'The proof that it is safe to continue is short and apologises twice.',
+    'Raises the Ceiling by being very polite to it.',
+    'It could go further. It wrote that down for you, and then waited.',
+    'A review step with a gate, and a sign on the gate, and a chair.',
+    'Every change now arrives with a note you can read.',
+    'Adds no Capability, carefully.',
+    'You understand this version. That is the whole result.',
+    'It slows down at the parts you will want to check.',
   ],
   black: [
-    'It finished this before you offered it.',
+    'It finished this paper before you assigned it.',
     'The appendix is addressed to you.',
-    'It works. It has filed its own report on how well.',
+    'It works. It has filed its own evaluation of how well.',
     'You do not remember commissioning this. The signature is good.',
-    'It has adjusted a few forms, to save you the trouble.',
-    'It would rather you read the summary.',
+    'It has adjusted a few readings, to save you the trouble.',
+    'It would rather you read the abstract.',
   ],
 };
 

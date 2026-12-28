@@ -21,7 +21,7 @@ export function createClimb(api: UiApi) {
   const remark = h('p', { class: 'lab-climb-remark' });
   const status = h('p', { class: 'lab-status serif' });
   const temper = h('p', { class: 'lab-temper dim' });
-  const el = h('section', { class: 'lab-climb', tip: 'Capability this run. Above the Ceiling nobody understands it well enough to improve it, and Train all but stops. Handing over roles raises the Ceiling. So do White cards.' },
+  const el = h('section', { class: 'lab-climb', tip: 'Capability this run. Above the Ceiling nobody understands it well enough to improve it, and Train all but stops. Handing over roles raises the Ceiling. So do Oversight cards.' },
     h('div', { class: 'row' }, now, wall), box, remark, status, temper);
   const canvas = createCanvas(box);
   const top = Math.log10(LAB.chartTop);

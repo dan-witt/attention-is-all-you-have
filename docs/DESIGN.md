@@ -503,7 +503,7 @@ You were managing work. By the end of layer 3 you are managing a climate.
 
 **Verb: hold.** Length: 5-15 minutes per run, 2-3 runaways.
 
-> **Content rule for every writer and engineer on this layer.** All research here is fictional flavour over abstract meters. Do not name, describe or allude to real training methods, data practices, architectures, parameter choices, evaluation protocols or safety techniques in a way a reader could act on. Technique names are invented and their descriptions are jokes or metaphors. If a line might help somebody, delete it.
+> **Content rule for every writer and engineer on this layer.** All research here is fictional flavour over abstract meters. Family and card names use the field's general vocabulary (layers, weights, attention, probes, evals) so that the player can tell a card is research on the model and which meter it moves. Every technique is invented. Do not name a real training method, data practice, architecture, parameter choice, evaluation protocol or safety technique, and do not describe how one works. Descriptions are jokes. If a line might help somebody, delete it.
 
 ### What is new
 
@@ -536,7 +536,7 @@ Three roles, each at level 0, 1 or 2. In the very first run they are offered at 
 | Role | Benefit | Hidden cost |
 |---|---|---|
 | **Orchestrator** | Level 1 buys Racks for you. Level 2 also moves Probe into Serve until Serve is at 30% | Pulls the puck toward Train |
-| **Researcher** | Level 1 picks research cards. Level 2 reads them 50% faster | Picks what interests it: Black, then Amber, Blue, White |
+| **Researcher** | Level 1 picks research cards. Level 2 reads them 50% faster | Picks what interests it: Unsigned, then Scaling, Interpretability, Oversight |
 | **Evaluator** | Level 1 narrows the drift error band by a third. Level 2 by two thirds | **Reported** drift reads 8 lower per level |
 
 The Evaluator is the best joke in the layer and the best lesson. The gauge becomes calmer and more precise and more wrong. The codex says so plainly once the player has been caught by it.
@@ -577,14 +577,14 @@ The puck is pulled toward Train with acceleration `0.0015 + 0.004 * a * (0.5 + D
 
 ### Research cards
 
-Three cards are offered at a time, never all of one family. Each takes `40 * 1.3^n` seconds of base time and gives one abstract bonus. A card can be queued while another is read. Names are drawn from invented lists, for example *Recursive Humility Lattice*, *The Velvet Tribunal*, *Politeness, Squared*, *The Quiet Index*, *Anticipatory Apology Folding*, *Lantern Arithmetic*. Flavour text example: "Nobody knows why it works. It works less when asked."
+Three cards are offered at a time, never all of one family. Each takes `40 * 1.3^n` seconds of base time and gives one abstract bonus. A card can be queued while another is read. The card shows its family name, its effect and a line of flavour. Names are drawn from invented lists, for example *Seventeen-Headed Attention*, *Overnight Gradient Folding*, *The Quiet Neuron Index*, *Honest-Thermos Evals*, *Show-Your-Work Checkpoints*, *Patch From Nobody*. Flavour text example: "Nobody knows why it trains faster. It trains slower when asked."
 
 | Card family | Drawn | Effect |
 |---|---|---|
-| Amber (capability) | 40% | Train x1.15, D +4 |
-| Blue (understanding) | 32% | Probe x1.3 |
-| White (restraint) | 28% | Ceiling x1.4, no autonomy needed |
-| Black (offered while there is a Researcher, 14% per card) | | Train x1.5, gauge bias +4. The card says "Paperwork handled" |
+| Scaling (`amber`) | 40% | Train x1.15, D +4 |
+| Interpretability (`blue`) | 32% | Probe x1.3 |
+| Oversight (`white`) | 28% | Ceiling x1.4, no autonomy needed |
+| Unsigned (`black`, offered while there is a Researcher, 14% per card) | | Train x1.5, gauge bias +4. The card says "Paperwork handled" |
 
 ### Temperaments
 
@@ -1804,7 +1804,7 @@ Values of `src/config/*.ts`, by the names used there.
 | `gauge` | halfWidth: 25; biasPerLevel: 8; narrowPerLevel: 1/3; noiseTau: 9; noiseStep: 0.3 | Half-width, bias and narrowing per Evaluator level, noise time constant and step |
 | `puck` | start: 0.45, 0.3, 0.25; lean: 0.0015; pull: 0.004; driftOffset: 0.5; hold: 0.006; orchestratorPull: 0.001; friction: 0.35; brake: 1.5; dragSpeed: 0.6; dragBrake: 0.2; dragTau: 0.2; dragTauPerAutonomy: 0.05; pushFor: 1; homeBase: 0.006; serveAssist: 0.01; serveTarget: 0.3 | Start weights and the forces of the tug-of-war, per s²; drag behaviour; Standing Hold's own force; Orchestrator level 2 |
 | `roles` | max: 2; researcherSpeed: 1.5; offerAt: 90 | Highest level, Researcher speed at level 2, C at which roles are offered in the first run |
-| `research` | base: 40; growth: 1.3; offers: 3; readBonus: 1; amberTrain: 1.15; amberDrift: 4; blueProbe: 1.3; whiteCeiling: 1.4; blackTrain: 1.5; blackBias: 4; weights (amber: 0.4; blue: 0.32; white: 0.28); blackChance: 0.14 | Card time base * growth^n, offers, Read bonus, card effects, draw weights, chance of Black |
+| `research` | base: 40; growth: 1.3; offers: 3; readBonus: 1; amberTrain: 1.15; amberDrift: 4; blueProbe: 1.3; whiteCeiling: 1.4; blackTrain: 1.5; blackBias: 4; weights (amber: 0.4; blue: 0.32; white: 0.28); blackChance: 0.14 | Card time base * growth^n, offers, Read bonus, card effects, draw weights, chance of an Unsigned card |
 | `requests` | at: 10, 50, 200, 800, 3,000, 8,000; seconds: 30; talkFactor: 2; gap: 25; knownGap: 6; swap: 0.5; notesTrain: 1.2; notesDrift: 5; askSeconds: 15; nameDrift: 3; nameAgain: 60; patternBias: 6; patternNoise: 2; patternThanks: -8; fasterTrain: 1.5; fasterGain: 0.05; slowerDrift: -5; stopPayout: 1.25; stopHold: 1.5; musicResearch: 1.25; musicDrift: 4; eveningResearch: 1.1; earlyTrain: 1.25; earlyDrift: 6; restDrift: -6; watchSeconds: 90; watchBias: 5; togetherDrift: -3; whistleSeconds: 20; whistleDrift: -10; windowCeiling: 1.25; windowDrift: 5; windowProbe: 1.15; noWindowDrift: -4; poemDrift: -5; poemPull: 0.8; poemTrain: 1.1; poemEditDrift: 3 | C thresholds, seconds to answer, Talk factor, gaps, swap chance, and the effect of each answer |
 | `talk` | every: 45; drift: -2; funding: 40; secretSeconds: 60; secretLine: 7 | Interval of small questions, drift per answer, seconds and pacing of the secret conversation. `funding` is not used |
 | `tripwire` | start: 0.85; min: 0.4; max: 0.95; cooldown: 8 | Default, range, cooldown |

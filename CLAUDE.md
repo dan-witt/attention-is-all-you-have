@@ -13,7 +13,7 @@ Browser incremental game in eight layers. TypeScript + Vite, no runtime dependen
 - State is plain JSON. All player input goes through `dispatch`.
 - A layer directory imports only from `src/core`, `src/config` and `src/ui`, never from another layer.
 - Balance constants live in `src/config/<layer>.ts`, not inline in rule code.
-- Layer 4 research text is invented names over abstract meters. No real training methods, parameters or techniques.
+- Layer 4 research text uses the field's general vocabulary (layers, weights, probes, evals) so a card reads as model research, over abstract meters. Every technique is invented: no real method names, parameters or working descriptions.
 - Tests run with `node --test` on `.ts` files directly (type stripping), so use erasable syntax only: no enums, no parameter properties, no namespaces.
 
 ## Commands

@@ -43,9 +43,9 @@ function createCard(api: UiApi, index: number) {
       setAttr(el, 'data-queued', queued ? '1' : null);
       setText(glyph, FAMILY[c.family].glyph);
       setText(name, c.name);
-      setText(effect, words ? 'Already read.' : FAMILY_EFFECT[c.family] + (queued ? ' Next.' : ''));
+      setText(effect, words ? 'Already read.' : `${FAMILY[c.family].name}. ${FAMILY_EFFECT[c.family]}${queued ? ' Next.' : ''}`);
       setText(flavour, words ? 'It enjoyed this one. It has left you the summary.' : c.flavour);
-      setAttr(el, 'data-tip', `${FAMILY[c.family].name}: ${FAMILY_EFFECT[c.family]} ${busy ? 'Click to read it next.' : `Click to start. ${Math.round(need)} s of reading.`} ${c.flavour}`);
+      setAttr(el, 'data-tip', `${FAMILY[c.family].name}: ${FAMILY[c.family].about} ${FAMILY_EFFECT[c.family]} ${busy ? 'Click to read it next.' : `Click to start. ${Math.round(need)} s of reading.`} ${c.flavour}`);
     },
   };
 }
